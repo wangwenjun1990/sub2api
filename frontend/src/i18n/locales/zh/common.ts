@@ -163,6 +163,8 @@ export default {
 
   // Navigation
   nav: {
+    creationSection: 'AI 创作',
+    creationPlatform: '创作平台',
     apiSection: 'API',
     billingSection: '账单',
     otherSection: '其它',

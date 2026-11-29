@@ -148,6 +148,7 @@
           </router-link>
         </div>
       </template>
+      <CreationPlatformNav />
     </nav>
 
     <!-- Bottom Section -->
@@ -196,6 +197,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAdminSettingsStore, useAppStore, useAuthStore, useOnboardingStore } from '@/stores'
 import VersionBadge from '@/components/common/VersionBadge.vue'
+import CreationPlatformNav from '@/components/layout/CreationPlatformNav.vue'
 import Icon from '@/components/icons/Icon.vue'
 import { sanitizeSvg } from '@/utils/sanitize'
 import { sanitizeUrl } from '@/utils/url'

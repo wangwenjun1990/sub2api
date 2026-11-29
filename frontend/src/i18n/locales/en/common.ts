@@ -163,6 +163,8 @@ export default {
 
   // Navigation
   nav: {
+    creationSection: 'AI Creation',
+    creationPlatform: 'Creation Platform',
     apiSection: 'API',
     billingSection: 'Billing',
     otherSection: 'Other',
