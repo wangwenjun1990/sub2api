@@ -1,0 +1,142 @@
+/* Isolated authentication surface; dashboard and landing styles stay separate. */
+.qq-public-shell {
+  --qq-public-bg: #f6f4fa;
+  --qq-public-panel: #ffffff;
+  --qq-public-panel-soft: #f1edf7;
+  --qq-public-ink: #252031;
+  --qq-public-muted: #71667e;
+  --qq-public-subtle: #968ba2;
+  --qq-public-line: #e6dfed;
+  --qq-public-accent: #7350b6;
+  --qq-public-accent-soft: #eee7fa;
+  --qq-public-lime: #a4c772;
+  position: relative;
+  isolation: isolate;
+  color: var(--qq-public-ink);
+  background: var(--qq-public-bg) !important;
+}
+
+html.dark .qq-public-shell {
+  --qq-public-bg: #100e17;
+  --qq-public-panel: #1b1724;
+  --qq-public-panel-soft: #211c2c;
+  --qq-public-ink: #f2edf8;
+  --qq-public-muted: #b0a4c0;
+  --qq-public-subtle: #91849e;
+  --qq-public-line: #322a40;
+  --qq-public-accent: #c7adff;
+  --qq-public-accent-soft: #30243f;
+  --qq-public-lime: #d6f9a3;
+}
+
+.qq-public-backdrop {
+  background:
+    radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--qq-public-accent) 15%, transparent), transparent 43%),
+    radial-gradient(ellipse at 8% 100%, color-mix(in srgb, var(--qq-public-lime) 9%, transparent), transparent 42%),
+    var(--qq-public-bg) !important;
+}
+
+.qq-public-grid {
+  opacity: .55;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--qq-public-accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--qq-public-accent) 7%, transparent) 1px, transparent 1px) !important;
+  background-size: 64px 64px !important;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.qq-auth-shell {
+  min-height: 100svh;
+  padding: clamp(20px, 4vw, 56px) 20px;
+}
+
+.qq-auth-frame {
+  display: block;
+  width: min(430px, 100%);
+}
+
+.qq-auth-content {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.qq-auth-brand {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+.qq-auth-brand::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--qq-public-lime), transparent);
+}
+
+.qq-auth-logo {
+  border: 1px solid color-mix(in srgb, var(--qq-public-accent) 18%, var(--qq-public-line));
+  border-radius: 18px !important;
+  background: var(--qq-public-panel-soft);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--qq-public-accent) 15%, transparent) !important;
+}
+
+.qq-auth-brand .text-gradient {
+  background-image: linear-gradient(110deg, var(--qq-public-accent), #a87ee0);
+}
+
+.qq-auth-subtitle {
+  color: var(--qq-public-muted) !important;
+}
+
+.qq-auth-card {
+  position: relative;
+  border: 1px solid var(--qq-public-line) !important;
+  border-radius: 22px !important;
+  background: color-mix(in srgb, var(--qq-public-panel) 92%, transparent) !important;
+  box-shadow: 0 22px 60px color-mix(in srgb, #38224e 11%, transparent) !important;
+  backdrop-filter: blur(18px);
+}
+
+.qq-auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--qq-public-accent), var(--qq-public-lime), transparent 95%);
+  opacity: .8;
+}
+
+.qq-auth-card h2 { letter-spacing: -.035em; color: var(--qq-public-ink) !important; }
+.qq-auth-card > .space-y-6 > .text-center p { color: var(--qq-public-muted); }
+.qq-auth-card .input-label { color: var(--qq-public-ink); font-size: 12px; letter-spacing: .01em; }
+.qq-auth-card .input {
+  min-height: 46px;
+  border-color: var(--qq-public-line);
+  border-radius: 12px;
+  background: var(--qq-public-panel-soft);
+  color: var(--qq-public-ink);
+}
+.qq-auth-card .input:focus {
+  border-color: var(--qq-public-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--qq-public-accent) 17%, transparent);
+}
+.qq-auth-card .input.input-error,
+.qq-auth-card .input.input-error:focus { border-color: #ef4444; }
+.qq-auth-card .btn-primary {
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--qq-public-accent);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--qq-public-accent) 22%, transparent);
+}
+.qq-auth-card .btn-primary:hover { filter: brightness(1.07); }
+.qq-auth-card .btn-secondary { border-color: var(--qq-public-line); background: var(--qq-public-panel-soft); color: var(--qq-public-ink); }
+.qq-auth-card a { color: var(--qq-public-accent); }
+.qq-auth-footer { color: var(--qq-public-muted) !important; }
+.qq-auth-copyright { color: var(--qq-public-subtle) !important; }
+
+@media (max-width: 767px) {
+  .qq-auth-frame { display: block; width: min(430px, 100%); }
+  .qq-auth-card { padding: 24px !important; }
+}

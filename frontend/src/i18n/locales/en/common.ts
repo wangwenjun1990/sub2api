@@ -163,6 +163,11 @@ export default {
 
   // Navigation
   nav: {
+    creationSection: 'AI Creation',
+    creationPlatform: 'Creation Platform',
+    apiSection: 'API',
+    billingSection: 'Billing',
+    otherSection: 'Other',
     dashboard: 'Dashboard',
     announcements: 'Announcements',
     apiKeys: 'API Keys',
@@ -180,6 +185,7 @@ export default {
     channels: 'Channels',
     availableChannels: 'Available Channels',
     modelPlaza: 'Model Plaza',
+    usageDocs: 'Usage Guide',
     subscriptions: 'Subscriptions',
     accounts: 'Accounts',
     plugins: 'Plugins',

@@ -163,6 +163,11 @@ export default {
 
   // Navigation
   nav: {
+    creationSection: 'AI 创作',
+    creationPlatform: '创作平台',
+    apiSection: 'API',
+    billingSection: '账单',
+    otherSection: '其它',
     dashboard: '仪表盘',
     announcements: '公告',
     apiKeys: 'API 密钥',
@@ -180,6 +185,7 @@ export default {
     channels: '渠道管理',
     availableChannels: '可用渠道',
     modelPlaza: '模型广场',
+    usageDocs: '使用文档',
     subscriptions: '订阅管理',
     accounts: '账号管理',
     plugins: '插件管理',
