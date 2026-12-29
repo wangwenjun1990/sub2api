@@ -11,12 +11,7 @@
         </div>
         <div>
           <p class="text-xs font-medium text-gray-500 dark:text-gray-400">{{ t('dashboard.balance') }}</p>
-          <p class="flex flex-wrap items-baseline gap-x-1.5 text-xl font-bold text-emerald-600 dark:text-emerald-400">
-            <span>{{ balanceCurrency.amount }}</span>
-            <span v-if="balanceCurrency.approximateUsd" class="whitespace-nowrap text-xs font-normal tracking-normal text-gray-400 dark:text-gray-300">
-              ({{ balanceCurrency.approximateUsd }})
-            </span>
-          </p>
+          <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400">${{ formatBalance(balance) }}</p>
           <p class="text-xs text-gray-500 dark:text-gray-400">{{ t('common.available') }}</p>
         </div>
       </div>
@@ -235,7 +230,6 @@ import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/Icon.vue'
 import type { PlatformDashboardStats, UserDashboardStats as UserStatsType } from '@/api/usage'
 import type { PlatformQuotaItem } from '@/types'
-import { formatBalanceCurrencyParts } from '@/utils/balanceCurrency'
 
 interface FusedPlatformCard {
   platform: string
@@ -250,7 +244,6 @@ interface FusedPlatformCard {
 const props = defineProps<{
   stats: UserStatsType
   balance: number
-  balanceDisplayRate?: number
   isSimple: boolean
   platformQuotas?: PlatformQuotaItem[] | null
 }>()
@@ -392,9 +385,11 @@ function formatResetTime(iso: string | null | undefined): string {
   })
 }
 
-const balanceCurrency = computed(() =>
-  formatBalanceCurrencyParts(props.balance, props.balanceDisplayRate)
-)
+const formatBalance = (b: number) =>
+  new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(b)
 
 const formatNumber = (n: number) => n.toLocaleString()
 const formatCost = (c: number) => c.toFixed(4)
